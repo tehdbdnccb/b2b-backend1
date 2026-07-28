@@ -8,7 +8,12 @@ const cors_1 = __importDefault(require("cors"));
 const env_js_1 = require("./config/env.js");
 const api_js_1 = __importDefault(require("./routes/api.js"));
 const app = (0, express_1.default)();
-app.use((0, cors_1.default)());
+// Configure CORS explicitly for cross-origin requests
+app.use((0, cors_1.default)({
+    origin: "*", // Allows requests from your Vercel app and any frontend
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+}));
 app.use(express_1.default.json());
 app.use("/api", api_js_1.default);
 app.get("/health", (req, res) => {
