@@ -1,25 +1,31 @@
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import { env } from "../config/env.js";
 
-const openai = new OpenAI({
-  apiKey: env.OPENAI_API_KEY,
-});
+const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
 
 export async function callAgentLLM(systemPrompt: string, userMessage: string): Promise<string> {
   try {
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userMessage },
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+
+    const chat = model.startChat({
+      history: [
+        {
+          role: "user",
+          parts: [{ text: systemPrompt }],
+        },
+        {
+          role: "model",
+          parts: [{ text: "I understand. I will follow these guidelines." }],
+        },
       ],
-      response_format: { type: "json_object" },
-      temperature: 0.7,
     });
 
-    return response.choices[0].message.content || "{}";
+    const result = await chat.sendMessage(userMessage);
+    const response = result.response;
+    return response.text() || "{}";
   } catch (error) {
     console.error("Error calling LLM:", error);
     throw new Error("Failed to generate agent response.");
   }
 }
+

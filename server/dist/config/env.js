@@ -9,7 +9,7 @@ const zod_1 = require("zod");
 dotenv_1.default.config();
 const envSchema = zod_1.z.object({
     PORT: zod_1.z.string().default("5000"),
-    OPENAI_API_KEY: zod_1.z.string().min(1, "OpenAI API Key is required"),
+    GEMINI_API_KEY: zod_1.z.string().min(1, "Gemini API Key is required"),
 });
 const parseEnv = () => {
     const result = envSchema.safeParse(process.env);
