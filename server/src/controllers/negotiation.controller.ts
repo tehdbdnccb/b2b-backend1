@@ -22,7 +22,7 @@ export async function startNegotiation(req: Request, res: Response) {
       return res.status(400).json({ error: "Missing required fields: item, initialPrice, targetPrice" });
     }
 
-    const sessionId = Math.random().toString(36.substring(2, 9));
+    const sessionId = Math.random().toString(36).substring(2, 9);
     const currentTurn = 1;
 
     // Initial vendor pushback
@@ -122,3 +122,4 @@ export async function nextNegotiationTurn(req: Request, res: Response) {
     return res.status(500).json({ error: "Internal server error during negotiation turn." });
   }
 }
+
