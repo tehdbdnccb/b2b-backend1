@@ -1,4 +1,4 @@
-import { callAgentLLM } from "./llm.service.js";
+import { callAgentLLM } from "./llm.services.js";
 
 export interface AgentNegotiationStep {
   reasoning: string;
@@ -58,3 +58,4 @@ CRITICAL: You MUST respond ONLY with a valid JSON object with the following sche
     };
   }
 }
+
