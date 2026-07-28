@@ -5,7 +5,7 @@ dotenv.config();
 
 const envSchema = z.object({
   PORT: z.string().default("5000"),
-  OPENAI_API_KEY: z.string().min(1, "OpenAI API Key is required"),
+  GEMINI_API_KEY: z.string().min(1, "Gemini API Key is required"),
 });
 
 const parseEnv = () => {
@@ -18,3 +18,4 @@ const parseEnv = () => {
 };
 
 export const env = parseEnv();
+

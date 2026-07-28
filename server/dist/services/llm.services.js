@@ -1,26 +1,27 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.callAgentLLM = callAgentLLM;
-const openai_1 = __importDefault(require("openai"));
+const generative_ai_1 = require("@google/generative-ai");
 const env_js_1 = require("../config/env.js");
-const openai = new openai_1.default({
-    apiKey: env_js_1.env.OPENAI_API_KEY,
-});
+const genAI = new generative_ai_1.GoogleGenerativeAI(env_js_1.env.GEMINI_API_KEY);
 async function callAgentLLM(systemPrompt, userMessage) {
     try {
-        const response = await openai.chat.completions.create({
-            model: "gpt-4o-mini",
-            messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: userMessage },
+        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        const chat = model.startChat({
+            history: [
+                {
+                    role: "user",
+                    parts: [{ text: systemPrompt }],
+                },
+                {
+                    role: "model",
+                    parts: [{ text: "I understand. I will follow these guidelines." }],
+                },
             ],
-            response_format: { type: "json_object" },
-            temperature: 0.7,
         });
-        return response.choices[0].message.content || "{}";
+        const result = await chat.sendMessage(userMessage);
+        const response = result.response;
+        return response.text() || "{}";
     }
     catch (error) {
         console.error("Error calling LLM:", error);
